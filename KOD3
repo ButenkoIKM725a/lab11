@@ -1,0 +1,43 @@
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Vvedit rozmir masiviv (n): ";
+    cin >> n;
+    if (n <= 0) return 0;
+    int* p = new int[n];
+    int* q = new int[n];
+    cout << "Vvedit " << n << " elementiv dlya masivu p:" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> *(p + i);
+    }
+    cout << "Vvedit " << n << " elementiv dlya masivu q:" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> *(q + i);
+    }
+    int countP = 0;
+    int countQ = 0;
+    for (int i = 0; i < n; i++) {
+        if (*(p + i) > 0) countP++;
+        if (*(q + i) > 0) countQ++;
+    }
+    cout << "\nKilkist dodatnih u p: " << countP << endl;
+    cout << "Kilkist dodatnih u q: " << countQ << endl;
+    if (countP > countQ) {
+        cout << "U masivi p bilshe dodatnih elementiv." << endl;
+    }
+    else if (countQ > countP) {
+        cout << "U masivi q bilshe dodatnih elementiv." << endl;
+    }
+    else {
+        cout << "Kilkist dodatnih elementiv odnakova." << endl;
+    }
+    delete[] p;
+    delete[] q;
+    p = nullptr;
+    q = nullptr;
+
+    return 0;
+}
