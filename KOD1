@@ -1,0 +1,24 @@
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int a, b;
+    int* pa = &a;
+    int* pb = &b;
+    cout << "Vvedit a: ";
+    cin >> a;
+    cout << "Vvedit b: ";
+    cin >> b;
+    if (*pa > *pb) {
+        *pa = *pa * 5;
+        *pb = *pb - 5;
+    }
+    else {
+        *pb = *pb * 5;
+        *pa = *pa - 5;
+    }
+    cout << "Rezultat a = " << a << endl;
+    cout << "Rezultat b = " << b << endl;
+    return 0;
+}
